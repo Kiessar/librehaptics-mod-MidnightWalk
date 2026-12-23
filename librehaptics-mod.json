@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-MidnightWalk",
+  "name": "The Midnight Walk",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics UE4SS haptics for The Midnight Walk (Steam appid 2863640, Unreal Engine). LhUE4SS Lua mod + bundled LhUe4ssBridge.exe speaking the LH Native ABI (UDP 127.0.0.1:19800 + SHM). 13 LHFX rules, 13 effect tags; generic engine hooks (TakeDamage/OnLanded/OnStartCrouch) on the first launch, game-specific hooks added from the game's own reflection dump after the discovery run.",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 2863640,
+      "steamFolderName": "The Midnight Walk",
+      "executableNames": [
+        "TheMidnightWalk-Win64-Shipping.exe"
+      ],
+      "protonSupport": "unknown",
+      "installPathHints": [
+        "steamapps/common/The Midnight Walk"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-MidnightWalk/releases",
+      "modLoader": "ue4ss",
+      "note": "UE4SS Lua haptics mod LhUE4SS + bundled bin/LhUe4ssBridge.exe (LH Native ABI: 64-byte packets to UDP 127.0.0.1:19800 + Windows SHM ring, SendSetActiveGame(pc-MidnightWalk)). 13 LHFX rules, 13 effect tags. Installs under the game's The Midnight Walk/TheMidnightWalk/Binaries/Win64/ue4ss/Mods/LhUE4SS (enabled.txt, no mods.txt edit). Requires UE4SS v4.0.0 in that folder (dwmapi.dll + ue4ss/; NOT bundled - it would overwrite the user's mods.txt); the first launch is a discovery run (generic engine hooks fire, reflection dump written), game-specific hooks follow from the game's own dump.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "The Midnight Walk/TheMidnightWalk/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "pc-MidnightWalk-0.1.0-beta.zip",
+            "assetPattern": "pc-MidnightWalk-*.zip",
+            "targetPath": "The Midnight Walk/TheMidnightWalk/Binaries/Win64",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-MidnightWalk/releases/download/v0.1.0-beta/pc-MidnightWalk-0.1.0-beta.zip",
+            "sha256": "663f50f87071c1a00a10dff3a23e0b58eac461ace8f6d456833719b0751ea678",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "The Midnight Walk/TheMidnightWalk/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ],
+        "deleteFolders": [
+          "The Midnight Walk/TheMidnightWalk/Binaries/Win64/ue4ss/Mods/LhUE4SS"
+        ],
+        "preservePaths": []
+      }
+    }
+  }
+}

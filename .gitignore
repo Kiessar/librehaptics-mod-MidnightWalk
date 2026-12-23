@@ -1,0 +1,15 @@
+# build outputs
+src/bin/
+src/obj/
+src/dist/
+dist/
+*.zip
+*.zip.sha256
+sha256.txt
+README.txt
+
+# editor / OS
+.vs/
+*.user
+*.suo
+Thumbs.db

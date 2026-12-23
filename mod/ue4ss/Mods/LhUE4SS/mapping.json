@@ -1,0 +1,591 @@
+{
+  "schema": "eventforge.mapping/1",
+  "note": "Clean-room LHFX v1.1 UE mapping for The Midnight Walk (Steam appid 2863640, Unreal Engine 5) on the UE4SS LhUE4SS path. Derived by observing behaviour of the TrueGear Player mod's 21 eff_asset effects (timings, intensity %, front/back and hand motor zones; analysis/2863640.md) mapped onto the generic UE.* event contract emitted by LhUE4SS/Scripts/main.lua. No TrueGear code, script, binary or asset copied. Discovery run: only the synthetic smoke burst (UE.Damage/Heal/Shot/Slot/Death) fires until game hooks are added from the game's own reflection dump; rule numbers are provisional until a capture.",
+  "rules": [
+    {
+      "on": "UE.Damage",
+      "when": "dir >= 0.5",
+      "cooldown_ms": 80,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkDamageDirectional",
+          "name": "Damage from a direction",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "damage",
+            "directional"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.45,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.35 + 0.65 * amount, 0.3, 1)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 200,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1",
+              "position": "ux,0.2,uz"
+            }
+          }
+        ]
+      },
+      "mutex": "damage",
+      "mutex_ms": 120
+    },
+    {
+      "on": "UE.Damage",
+      "when": "dir < 0.5",
+      "cooldown_ms": 80,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkDamageNoDirection",
+          "name": "Damage no direction",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "damage"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.6,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.35 + 0.65 * amount, 0.3, 1)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 200,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1"
+            }
+          }
+        ]
+      },
+      "mutex": "damage",
+      "mutex_ms": 120
+    },
+    {
+      "on": "UE.Death",
+      "when": "",
+      "cooldown_ms": 1500,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkPlayerDeath",
+          "name": "Player death",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "PLAYER_VITALS",
+          "tags": [
+            "death"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.9,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.4 + 0.4 * amount, 0.4, 0.8)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 20,
+              "decay_ms": 700,
+              "sustain_level": 0.25,
+              "release_ms": 100
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Heal",
+      "when": "",
+      "cooldown_ms": 400,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkHealing",
+          "name": "Healing",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "PLAYER_VITALS",
+          "tags": [
+            "heal",
+            "vitals"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.2 + 0.3 * amount, 0.15, 0.5)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 30,
+              "decay_ms": 400,
+              "sustain_level": 0.4,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.HeartBeat",
+      "when": "",
+      "cooldown_ms": 400,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkHeartBeat",
+          "name": "Heartbeat",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "PLAYER_VITALS",
+          "tags": [
+            "vitals"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.35,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.40"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 20,
+              "decay_ms": 200,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Darkness",
+      "when": "",
+      "cooldown_ms": 400,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkDarkness",
+          "name": "Chase",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "darkness"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.75,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.30"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 100,
+              "sustain_level": 0.25,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1"
+            }
+          }
+        ]
+      },
+      "mutex": "damage",
+      "mutex_ms": 120
+    },
+    {
+      "on": "UE.Shot",
+      "when": "side <= 0",
+      "cooldown_ms": 40,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkShotLeft",
+          "name": "Left hand shot",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "WEAPON_RECOIL",
+          "tags": [
+            "weapon",
+            "fire"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.15,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.35 + 0.45 * power, 0.3, 0.85)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "HandLeft",
+            "envelope": {
+              "attack_ms": 2,
+              "decay_ms": 100,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Shot",
+      "when": "side > 0",
+      "cooldown_ms": 40,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkShotRight",
+          "name": "Right hand shot",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "WEAPON_RECOIL",
+          "tags": [
+            "weapon",
+            "fire"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.15,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.35 + 0.45 * power, 0.3, 0.85)"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "HandRight",
+            "envelope": {
+              "attack_ms": 2,
+              "decay_ms": 100,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Grab",
+      "when": "side <= 0",
+      "cooldown_ms": 100,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkGrabLeft",
+          "name": "Left hand grab",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "interaction",
+            "grab"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.2,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.40"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "HandLeft",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 200,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Grab",
+      "when": "side > 0",
+      "cooldown_ms": 100,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkGrabRight",
+          "name": "Right hand grab",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "interaction",
+            "grab"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.2,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.40"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "HandRight",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 200,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Slot",
+      "when": "front >= 0.5",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkSlotFront",
+          "name": "Item moved to slot (front)",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "inventory"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.30"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 200,
+              "sustain_level": 0.15,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Slot",
+      "when": "front < 0.5",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkSlotBack",
+          "name": "Item moved to slot (back)",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "inventory"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.30"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 350,
+              "sustain_level": 0.15,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "back",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "UE.Crouch",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "MidnightWalkCrouch",
+          "name": "Crouch",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "movement"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.35"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 140,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
